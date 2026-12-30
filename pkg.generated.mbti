@@ -1,0 +1,44 @@
+// Generated file, DON'T EDIT IT
+package "csvq/csvq"
+
+// Values
+pub fn parse(String) -> Result[Table, ParseError]
+
+pub fn parse_number(String) -> Double?
+
+pub fn parse_with(String, Char, Bool, Bool) -> Result[Table, ParseError]
+
+pub fn stringify(Table) -> String
+
+pub fn stringify_with(Table, Char) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub(all) struct ParseError {
+  line : Int32
+  column : Int32
+  message : String
+}
+pub fn ParseError::to_string(Self) -> String
+
+#derive(Eq)
+pub(all) struct Table {
+  headers : Array[String]
+  rows : Array[Array[String]]
+}
+pub fn Table::avg(Self, String) -> Result[Double?, String]
+pub fn Table::column_index(Self, String) -> Int32?
+pub fn Table::count(Self) -> Int32
+pub fn Table::filter(Self, String, String, String) -> Result[Self, String]
+pub fn Table::head(Self, Int32) -> Self
+pub fn Table::max(Self, String) -> Result[Double?, String]
+pub fn Table::min(Self, String) -> Result[Double?, String]
+pub fn Table::select(Self, Array[String]) -> Result[Self, String]
+pub fn Table::sort_by(Self, String, Bool) -> Result[Self, String]
+pub fn Table::sum(Self, String) -> Result[Double, String]
+
+// Type aliases
+
+// Traits
