@@ -1,0 +1,5 @@
+import {
+  "csvq/csvq",
+}
+
+pkgtype(kind: "executable")
